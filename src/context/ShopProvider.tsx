@@ -1,43 +1,129 @@
+
 import {
   useState,
   type ReactNode,
 } from "react";
 
-import { ShopContext } from "./ShopContext";
+import {
+  ShopContext,
+  type Product,
+  type CartItem,
+} from "./ShopContext";
 
 interface ShopProviderProps {
   children: ReactNode;
 }
 
 function ShopProvider({ children }: ShopProviderProps) {
-  const [cartCount, setCartCount] = useState(0);
-  const [favoriteCount, setFavoriteCount] = useState(0);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [favoriteProducts, setFavoriteProducts] = useState<Product[]>([]);
+  const [compareProducts, setCompareProducts] = useState<Product[]>([]);
 
-  const addToCart = (quantity = 1) => {
-    setCartCount((prev) => prev + quantity);
+  // Calculate total quantity in cart
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  // Calculate total favorites
+  const favoriteCount = favoriteProducts.length;
+
+  // Add product to cart
+  const addToCart = (product: Product) => {
+    setCartItems((prev) => {
+      const existingProduct = prev.find(
+        (item) => item.id === product.id
+      );
+
+      if (existingProduct) {
+        return prev.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...prev, { ...product, quantity: 1 }];
+    });
   };
 
-  const removeFromCart = (quantity = 1) => {
-    setCartCount((prev) => Math.max(0, prev - quantity));
+  // Remove product completely from cart
+  const removeFromCart = (productId: number) => {
+    setCartItems((prev) =>
+      prev.filter((item) => item.id !== productId)
+    );
   };
 
-  const addToFavorites = () => {
-    setFavoriteCount((prev) => prev + 1);
+  // Reduce product quantity by one
+  const decreaseQuantity = (productId: number) => {
+    setCartItems((prev) =>
+      prev
+        .map((item) =>
+          item.id === productId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
   };
 
-  const removeFromFavorites = () => {
-    setFavoriteCount((prev) => Math.max(0, prev - 1));
+  // Add or remove favorite
+  const toggleFavorite = (product: Product) => {
+    setFavoriteProducts((prev) => {
+      const exists = prev.some(
+        (item) => item.id === product.id
+      );
+
+      if (exists) {
+        return prev.filter(
+          (item) => item.id !== product.id
+        );
+      }
+
+      return [...prev, product];
+    });
   };
+
+  // Check if product is favorited
+  const isFavorite = (productId: number) =>
+    favoriteProducts.some((item) => item.id === productId);
+
+  // Add or remove comparison
+  const toggleCompare = (product: Product) => {
+    setCompareProducts((prev) => {
+      const exists = prev.some(
+        (item) => item.id === product.id
+      );
+
+      if (exists) {
+        return prev.filter(
+          (item) => item.id !== product.id
+        );
+      }
+
+      return [...prev, product];
+    });
+  };
+
+  // Check if product is being compared
+  const isCompared = (productId: number) =>
+    compareProducts.some((item) => item.id === productId);
 
   return (
     <ShopContext.Provider
       value={{
+        cartItems,
         cartCount,
+        favoriteProducts,
         favoriteCount,
+        compareProducts,
         addToCart,
         removeFromCart,
-        addToFavorites,
-        removeFromFavorites,
+        decreaseQuantity,
+        toggleFavorite,
+        isFavorite,
+        toggleCompare,
+        isCompared,
       }}
     >
       {children}
