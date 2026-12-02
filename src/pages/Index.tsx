@@ -1,9 +1,18 @@
-import React from 'react'
+import OurProducts from "../components/OurProduct/OurProduct";
+import Hero from "../components/Home/Hero";
+import BrowseRange from "../components/Home/BrowseRange";
 
-function index() {
+function Index() {
   return (
-    <div>index</div>
-  )
+   <>
+  <Hero />
+
+  <BrowseRange />
+
+  <OurProducts />
+
+</>
+  );
 }
 
-export default index
+export default Index;
