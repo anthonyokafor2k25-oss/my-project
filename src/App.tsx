@@ -8,7 +8,7 @@ import {
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Project from "./pages/Project";
+import Product from "./pages/Product";
 
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
@@ -43,7 +43,7 @@ function App() {
 
             <Route
               path="/project"
-              element={<Project />}
+              element={<Product />}
             />
 
             <Route
@@ -55,7 +55,10 @@ function App() {
               path="/wishlist"
               element={<Wishlist />}
             />
-
+            {/* <Route
+            path="/product/:id"
+            element={<ProductDetails />}
+          /> */}
           </Route>
 
           {/* PAGES WITHOUT NAVBAR CAN GO HERE */}
