@@ -8,7 +8,7 @@ const products: Product[] = [
     description: "Stylish cafe chair",
     price: 2500000,
     originalPrice: 3500000,
-    image: "/images/products/syltherine.jpg",
+    image: "/Image/Syltherine.png",
     badge: "-30%",
   },
   {
@@ -16,7 +16,7 @@ const products: Product[] = [
     name: "Leviosa",
     description: "Stylish cafe chair",
     price: 2500000,
-    image: "/images/products/leviosa.jpg",
+    image: "/Image/Leviosa.png",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const products: Product[] = [
     description: "Luxury big sofa",
     price: 7000000,
     originalPrice: 14000000,
-    image: "/images/products/lolito.jpg",
+    image: "/Image/Lolito.png",
     badge: "-50%",
   },
   {
@@ -32,7 +32,7 @@ const products: Product[] = [
     name: "Respira",
     description: "Outdoor bar table and stool",
     price: 500000,
-    image: "/images/products/respira.jpg",
+    image: "/Image/Respira.png",
     badge: "New",
   },
   {
@@ -40,14 +40,14 @@ const products: Product[] = [
     name: "Grifo",
     description: "Night lamp",
     price: 1500000,
-    image: "/images/products/grifo.jpg",
+    image: "/Image/Grifo.png",
   },
   {
     id: 6,
     name: "Muggo",
     description: "Small mug",
     price: 150000,
-    image: "/images/products/muggo.jpg",
+    image: "/Image/Muggo.png",
     badge: "New",
   },
   {
@@ -56,7 +56,7 @@ const products: Product[] = [
     description: "Cute bed set",
     price: 7000000,
     originalPrice: 14000000,
-    image: "/images/products/pingky.jpg",
+    image: "/Image/Pingky.png",
     badge: "-50%",
   },
   {
@@ -64,7 +64,7 @@ const products: Product[] = [
     name: "Potty",
     description: "Minimalist flower pot",
     price: 500000,
-    image: "/images/products/potty.jpg",
+    image: "/Image/Potty.png",
     badge: "New",
   },
 ];

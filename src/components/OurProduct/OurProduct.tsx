@@ -16,7 +16,7 @@ export default function OurProducts() {
       </h2>
 
       {/* Products Grid */}
-      <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-280 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
         {products.map((product) => (
           <ProductCard

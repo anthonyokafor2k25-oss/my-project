@@ -1,4 +1,6 @@
 
+import { useNavigate } from "react-router-dom";
+
 import {
   ShoppingCart,
   Share2,
@@ -21,6 +23,7 @@ const formatPrice = (price: number) =>
   `Rp ${new Intl.NumberFormat("id-ID").format(price)}`;
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const navigate = useNavigate();
   const shop = useContext(ShopContext);
 
   if (!shop) {
@@ -61,10 +64,12 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group relative overflow-hidden bg-[#F4F5F7]">
-
+    <div
+      onClick={() => navigate(`/product/${product.id}`)}
+      className="group relative cursor-pointer overflow-hidden bg-[#F4F5F7]"
+    >
       {/* Product Image */}
-      <div className="relative aspect-[205/216] overflow-hidden">
+      <div className="relative aspect-205/216 overflow-hidden">
 
         <img
           src={product.image}
@@ -84,54 +89,66 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.badge}
           </span>
         )}
+      </div>
 
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[#3A3A3A]/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+      {/* Hover Overlay */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[#3A3A3A]/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
 
-          {/* Add to Cart */}
+        {/* Add to Cart */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            addToCart(product);
+          }}
+          className="flex items-center justify-center gap-2 bg-white px-7 py-3 text-sm font-bold text-[#B88E2F] transition hover:bg-[#B88E2F] hover:text-white"
+        >
+          <ShoppingCart size={17} />
+          Add to cart
+        </button>
+
+        {/* Actions */}
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-white">
+
           <button
-            onClick={() => addToCart(product)}
-            className="flex items-center justify-center gap-2 bg-white px-7 py-3 text-sm font-bold text-[#B88E2F] transition hover:bg-[#B88E2F] hover:text-white"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleShare();
+            }}
+            className="flex items-center gap-1 hover:text-[#B88E2F]"
           >
-            <ShoppingCart size={17} />
-            Add to cart
+            <Share2 size={15} />
+            Share
           </button>
 
-          {/* Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-white">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleCompare(product);
+            }}
+            className={`flex items-center gap-1 ${
+              compared ? "text-[#B88E2F]" : "hover:text-[#B88E2F]"
+            }`}
+          >
+            <ArrowLeftRight size={15} />
+            {compared ? "Compared" : "Compare"}
+          </button>
 
-            <button
-              onClick={handleShare}
-              className="flex items-center gap-1 hover:text-[#B88E2F]"
-            >
-              <Share2 size={15} />
-              Share
-            </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleFavorite(product);
+            }}
+            className={`flex items-center gap-1 ${
+              favorite ? "text-[#E97171]" : "hover:text-[#E97171]"
+            }`}
+          >
+            <Heart
+              size={15}
+              fill={favorite ? "currentColor" : "none"}
+            />
+            {favorite ? "Liked" : "Like"}
+          </button>
 
-            <button
-              onClick={() => toggleCompare(product)}
-              className={`flex items-center gap-1 ${
-                compared ? "text-[#B88E2F]" : "hover:text-[#B88E2F]"
-              }`}
-            >
-              <ArrowLeftRight size={15} />
-              {compared ? "Compared" : "Compare"}
-            </button>
-
-            <button
-              onClick={() => toggleFavorite(product)}
-              className={`flex items-center gap-1 ${
-                favorite ? "text-[#E97171]" : "hover:text-[#E97171]"
-              }`}
-            >
-              <Heart
-                size={15}
-                fill={favorite ? "currentColor" : "none"}
-              />
-              {favorite ? "Liked" : "Like"}
-            </button>
-
-          </div>
         </div>
       </div>
 
