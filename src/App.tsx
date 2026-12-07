@@ -1,9 +1,4 @@
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -16,55 +11,32 @@ import Wishlist from "./pages/Wishlist";
 import Mainlayout from "./layout/Mainlayout";
 
 import ShopProvider from "./context/ShopProvider";
+import Checkout from "./pages/Checkout";
+import ProductDetails from "./components/OurProduct/ProductDetails";
 function App() {
   return (
     <BrowserRouter>
       <ShopProvider>
-
         <Routes>
-
           {/* PAGES WITH NAVBAR */}
           <Route element={<Mainlayout />}>
+            <Route path="/" element={<Index />} />
 
-            <Route
-              path="/"
-              element={<Index />}
-            />
+            <Route path="/about" element={<About />} />
 
-            <Route
-              path="/about"
-              element={<About />}
-            />
+            <Route path="/contact" element={<Contact />} />
 
-            <Route
-              path="/contact"
-              element={<Contact />}
-            />
+            <Route path="/project" element={<Product />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
 
-            <Route
-              path="/project"
-              element={<Product />}
-            />
+            <Route path="/cart" element={<Cart />} />
 
-            <Route
-              path="/cart"
-              element={<Cart />}
-            />
-
-            <Route
-              path="/wishlist"
-              element={<Wishlist />}
-            />
-            {/* <Route
-            path="/product/:id"
-            element={<ProductDetails />}
-          /> */}
+            <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Route>
 
           {/* PAGES WITHOUT NAVBAR CAN GO HERE */}
-
         </Routes>
-
       </ShopProvider>
     </BrowserRouter>
   );
