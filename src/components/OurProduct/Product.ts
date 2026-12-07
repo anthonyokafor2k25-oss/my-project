@@ -1,7 +1,7 @@
 
 import type { Product } from "../../context/ShopContext";
 
-const products: Product[] = [
+const productList: Product[] = [
   {
     id: 1,
     name: "Syltherine",
@@ -68,5 +68,18 @@ const products: Product[] = [
     badge: "New",
   },
 ];
+
+// Extra gallery images shown as thumbnails on the product details page.
+// Replace with real per-product photos when they are available.
+const galleryExtras = [
+  "/Image/living.png",
+  "/Image/bedroom.png",
+  "/Image/dining.png",
+];
+
+const products: Product[] = productList.map((product) => ({
+  ...product,
+  images: product.images ?? [product.image, ...galleryExtras],
+}));
 
 export default products;
