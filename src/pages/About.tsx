@@ -1,12 +1,7 @@
+import AboutContent from "../components/About/AboutPage";
 
-function About() {
-    return (
-        <>
-            <div>
-                About
-            </div>
-        </>
-    )
+function AboutPage() {
+  return <AboutContent />;
 }
 
-export default About
+export default AboutPage;
